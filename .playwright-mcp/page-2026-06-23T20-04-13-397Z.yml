@@ -1,0 +1,59 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - banner [ref=e3]:
+      - generic [ref=e4]:
+        - button "white Rabbit Bar EDITED ▾" [ref=e6]:
+          - text: white Rabbit Bar EDITED
+          - generic [ref=e8]: ▾
+        - generic [ref=e9]:
+          - button "Sync now" [ref=e10]
+          - generic [ref=e11]: "Last sync: ok (1m ago, manual)"
+        - button "Export PDF" [ref=e12]
+      - combobox [ref=e14]:
+        - option "Today"
+        - option "Yesterday"
+        - option "Last 7 Days"
+        - option "Last 30 Days"
+        - option "This Month"
+        - option "Last Month"
+        - option "Last 90 Days"
+        - option "Last 2 Years" [selected]
+        - option "Custom range"
+    - generic [ref=e15]:
+      - link "Overview" [ref=e16] [cursor=pointer]:
+        - /url: /p/4921b976-dd34-48f6-b10c-302952527552/overview
+      - link "Campaigns" [ref=e17] [cursor=pointer]:
+        - /url: /p/4921b976-dd34-48f6-b10c-302952527552/campaigns
+      - link "Audiences" [ref=e18] [cursor=pointer]:
+        - /url: /p/4921b976-dd34-48f6-b10c-302952527552/audiences
+      - link "Creatives" [ref=e19] [cursor=pointer]:
+        - /url: /p/4921b976-dd34-48f6-b10c-302952527552/creatives
+      - link "Placements" [ref=e20] [cursor=pointer]:
+        - /url: /p/4921b976-dd34-48f6-b10c-302952527552/placements
+      - link "Instagram" [ref=e21] [cursor=pointer]:
+        - /url: /p/4921b976-dd34-48f6-b10c-302952527552/instagram
+    - generic [ref=e22]:
+      - generic [ref=e23]:
+        - generic [ref=e24]:
+          - generic [ref=e25]: Followers
+          - generic [ref=e27]: 2,689
+        - generic [ref=e28]:
+          - generic [ref=e29]: Follower Growth
+          - generic [ref=e31]: "+1"
+          - generic [ref=e33]: +0.0% this range
+        - generic [ref=e34]:
+          - generic [ref=e35]: Reach
+          - generic [ref=e37]: 169,984
+        - generic [ref=e38]:
+          - generic [ref=e39]: Total Interactions
+          - generic [ref=e41]: 1,984
+      - generic [ref=e42]:
+        - generic [ref=e43]:
+          - generic [ref=e44]: Posts
+          - generic [ref=e46]: "209"
+        - generic [ref=e47]:
+          - generic [ref=e48]: Accounts Engaged
+          - generic [ref=e50]: "959"
+      - heading "Follower Trend" [level=2] [ref=e53]
+  - button "Open Next.js Dev Tools" [ref=e60] [cursor=pointer]:
+    - img [ref=e61]

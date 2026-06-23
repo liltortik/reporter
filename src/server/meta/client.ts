@@ -1,5 +1,8 @@
-const GRAPH_VERSION = "v21.0";
-const GRAPH_BASE = `https://graph.facebook.com/${GRAPH_VERSION}`;
+const GRAPH_HOST = "https://graph.facebook.com";
+export const GRAPH_VERSION = "v21.0";
+// Instagram insights metrics and the followers_count field require v22.0+; Ads Insights
+// stays pinned to GRAPH_VERSION, so callers pass the version they need per request.
+export const INSTAGRAM_GRAPH_VERSION = "v22.0";
 
 export class MetaApiError extends Error {
   code?: number;
@@ -25,8 +28,9 @@ export function buildGraphUrl(
   nodePath: string,
   accessToken: string,
   params: Record<string, string | number | undefined>,
+  apiVersion: string = GRAPH_VERSION,
 ): string {
-  const url = new URL(`${GRAPH_BASE}/${nodePath}`);
+  const url = new URL(`${GRAPH_HOST}/${apiVersion}/${nodePath}`);
   url.searchParams.set("access_token", accessToken);
   for (const [key, value] of Object.entries(params)) {
     if (value !== undefined) url.searchParams.set(key, String(value));
@@ -85,4 +89,38 @@ export async function fetchAllPages<T>(initialUrl: string): Promise<T[]> {
     url = body.paging?.next;
   }
   return out;
+}
+
+// Node field reads (e.g. /{ig-user-id}?fields=followers_count) return a bare object rather
+// than the { data: [...] } envelope, so they need their own request path with the same
+// error handling and rate-limit backoff as requestWithRetry.
+export async function requestObject<T>(url: string, maxRetries = 3): Promise<T> {
+  let attempt = 0;
+  for (;;) {
+    try {
+      const res = await fetch(url);
+      let body: unknown;
+      try {
+        body = await res.json();
+      } catch {
+        throw new MetaApiError(`Meta API returned a non-JSON response (HTTP ${res.status})`);
+      }
+      const error = (body as { error?: { message?: string; code?: number; type?: string } }).error;
+      if (error) {
+        throw new MetaApiError(error.message ?? "Unknown Meta API error", {
+          code: error.code,
+          type: error.type,
+          raw: error,
+        });
+      }
+      if (!res.ok) throw new MetaApiError(`Meta API HTTP ${res.status}`, { raw: body });
+      return body as T;
+    } catch (err) {
+      attempt++;
+      const isRateLimit = err instanceof MetaApiError && err.code !== undefined && RATE_LIMIT_CODES.has(err.code);
+      if (!isRateLimit || attempt > maxRetries) throw err;
+      const backoffMs = 1000 * 4 ** (attempt - 1);
+      await new Promise((resolve) => setTimeout(resolve, backoffMs));
+    }
+  }
 }

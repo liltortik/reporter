@@ -24,6 +24,7 @@ export const projects = sqliteTable(
     adAccountId: text("ad_account_id").notNull(),
     businessGroup: text("business_group"),
     accessTokenOverride: text("access_token_override"),
+    instagramUserId: text("instagram_user_id"),
     kpiConfig: text("kpi_config", { mode: "json" }).$type<KpiConfig>().notNull(),
     createdAt: integer("created_at", { mode: "timestamp" }).notNull(),
     updatedAt: integer("updated_at", { mode: "timestamp" }).notNull(),
@@ -54,6 +55,29 @@ export const accountDailyMetrics = sqliteTable(
   (t) => [
     uniqueIndex("acct_daily_uniq").on(t.projectId, t.date),
     index("acct_daily_proj_date_idx").on(t.projectId, t.date),
+  ],
+);
+
+// Meta has no historical follower endpoint, so `followersCount` is a daily snapshot and
+// growth is derived by diffing it across dates. Engagement columns are the account-level
+// aggregate over the sync's [since, until] window, keyed to the sync day.
+export const instagramDailyMetrics = sqliteTable(
+  "instagram_daily_metrics",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    projectId: text("project_id")
+      .notNull()
+      .references(() => projects.id, { onDelete: "cascade" }),
+    date: text("date").notNull(),
+    followersCount: integer("followers_count"),
+    mediaCount: integer("media_count"),
+    reach: integer("reach").notNull().default(0),
+    totalInteractions: integer("total_interactions").notNull().default(0),
+    accountsEngaged: integer("accounts_engaged").notNull().default(0),
+  },
+  (t) => [
+    uniqueIndex("ig_daily_uniq").on(t.projectId, t.date),
+    index("ig_daily_proj_date_idx").on(t.projectId, t.date),
   ],
 );
 

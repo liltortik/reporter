@@ -21,5 +21,6 @@ export const projectInputSchema = z.object({
   adAccountId: z.string().min(1),
   businessGroup: z.string().optional(),
   accessTokenOverride: z.string().optional(),
+  instagramUserId: z.string().optional(),
   kpiConfig: kpiConfigSchema,
 });

@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import { resolveRangeFromParams } from "@/lib/dateRange";
 
 export interface LastSyncInfo {
   status: string;
@@ -24,6 +25,7 @@ function timeAgo(date: Date): string {
 
 export function SyncButton({ projectId, lastSync }: { projectId: string; lastSync: LastSyncInfo | null }) {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -31,10 +33,16 @@ export function SyncButton({ projectId, lastSync }: { projectId: string; lastSyn
     setLoading(true);
     setError(null);
     try {
+      // Sync the range the user is viewing so what's pulled matches what's shown.
+      const { since, until } = resolveRangeFromParams({
+        preset: searchParams.get("preset") ?? undefined,
+        since: searchParams.get("since") ?? undefined,
+        until: searchParams.get("until") ?? undefined,
+      });
       const res = await fetch("/api/sync", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ projectId }),
+        body: JSON.stringify({ projectId, since, until }),
       });
       const body = await res.json();
       if (!body.ok) {

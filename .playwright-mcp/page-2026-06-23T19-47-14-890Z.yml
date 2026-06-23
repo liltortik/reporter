@@ -1,0 +1,159 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - banner [ref=e3]:
+      - generic [ref=e4]:
+        - button "white Rabbit Bar EDITED ▾" [ref=e6]:
+          - text: white Rabbit Bar EDITED
+          - generic [ref=e8]: ▾
+        - generic [ref=e9]:
+          - button "Sync now" [ref=e10]
+          - generic [ref=e11]: "Last sync: ok (2m ago, manual)"
+        - button "Export PDF" [ref=e12]
+      - combobox [ref=e14]:
+        - option "Today"
+        - option "Yesterday"
+        - option "Last 7 Days"
+        - option "Last 30 Days"
+        - option "This Month"
+        - option "Last Month"
+        - option "Last 90 Days"
+        - option "Last 2 Years" [selected]
+        - option "Custom range"
+    - generic [ref=e15]:
+      - link "Overview" [ref=e16] [cursor=pointer]:
+        - /url: /p/4921b976-dd34-48f6-b10c-302952527552/overview
+      - link "Campaigns" [ref=e17] [cursor=pointer]:
+        - /url: /p/4921b976-dd34-48f6-b10c-302952527552/campaigns
+      - link "Audiences" [ref=e18] [cursor=pointer]:
+        - /url: /p/4921b976-dd34-48f6-b10c-302952527552/audiences
+      - link "Creatives" [ref=e19] [cursor=pointer]:
+        - /url: /p/4921b976-dd34-48f6-b10c-302952527552/creatives
+      - link "Placements" [ref=e20] [cursor=pointer]:
+        - /url: /p/4921b976-dd34-48f6-b10c-302952527552/placements
+    - generic [ref=e21]:
+      - generic [ref=e22]: 9 campaigns in range
+      - table [ref=e25]:
+        - rowgroup [ref=e26]:
+          - row "Campaign Status Spend ▾ Reach Result(s)" [ref=e27]:
+            - columnheader [ref=e28]
+            - columnheader "Campaign" [ref=e29]
+            - columnheader "Status" [ref=e30]
+            - columnheader "Spend ▾" [ref=e31]:
+              - link "Spend ▾" [ref=e32] [cursor=pointer]:
+                - /url: /p/4921b976-dd34-48f6-b10c-302952527552/campaigns?sort=spend&dir=asc
+            - columnheader "Reach" [ref=e33]:
+              - link "Reach" [ref=e34] [cursor=pointer]:
+                - /url: /p/4921b976-dd34-48f6-b10c-302952527552/campaigns?sort=reach&dir=desc
+            - columnheader "Result(s)" [ref=e35]
+        - rowgroup [ref=e36]:
+          - 'row "› instagram profile visit campaign daily ACTIVE $1,945 1,951,176 Instagram follow: —" [ref=e37] [cursor=pointer]':
+            - cell "›" [ref=e38]:
+              - generic [ref=e39]: ›
+            - cell "instagram profile visit campaign daily" [ref=e40]
+            - cell "ACTIVE" [ref=e41]:
+              - generic [ref=e42]: ACTIVE
+            - cell "$1,945" [ref=e43]
+            - cell "1,951,176" [ref=e44]
+            - 'cell "Instagram follow: —" [ref=e45]':
+              - generic [ref=e47]:
+                - generic [ref=e48]: "Instagram follow:"
+                - text: —
+          - 'row "› IG Engagement campaign ACTIVE $1,157 641,349 Instagram follow: —" [ref=e49] [cursor=pointer]':
+            - cell "›" [ref=e50]:
+              - generic [ref=e51]: ›
+            - cell "IG Engagement campaign" [ref=e52]
+            - cell "ACTIVE" [ref=e53]:
+              - generic [ref=e54]: ACTIVE
+            - cell "$1,157" [ref=e55]
+            - cell "641,349" [ref=e56]
+            - 'cell "Instagram follow: —" [ref=e57]':
+              - generic [ref=e59]:
+                - generic [ref=e60]: "Instagram follow:"
+                - text: —
+          - 'row "› Awareness campaign ACTIVE $386 794,910 Instagram follow: —" [ref=e61] [cursor=pointer]':
+            - cell "›" [ref=e62]:
+              - generic [ref=e63]: ›
+            - cell "Awareness campaign" [ref=e64]
+            - cell "ACTIVE" [ref=e65]:
+              - generic [ref=e66]: ACTIVE
+            - cell "$386" [ref=e67]
+            - cell "794,910" [ref=e68]
+            - 'cell "Instagram follow: —" [ref=e69]':
+              - generic [ref=e71]:
+                - generic [ref=e72]: "Instagram follow:"
+                - text: —
+          - 'row "› Traffic campaign ACTIVE $186 131,623 Instagram follow: —" [ref=e73] [cursor=pointer]':
+            - cell "›" [ref=e74]:
+              - generic [ref=e75]: ›
+            - cell "Traffic campaign" [ref=e76]
+            - cell "ACTIVE" [ref=e77]:
+              - generic [ref=e78]: ACTIVE
+            - cell "$186" [ref=e79]
+            - cell "131,623" [ref=e80]
+            - 'cell "Instagram follow: —" [ref=e81]':
+              - generic [ref=e83]:
+                - generic [ref=e84]: "Instagram follow:"
+                - text: —
+          - 'row "› White Rabbit Park ACTIVE $29.99 28,056 Instagram follow: —" [ref=e85] [cursor=pointer]':
+            - cell "›" [ref=e86]:
+              - generic [ref=e87]: ›
+            - cell "White Rabbit Park" [ref=e88]
+            - cell "ACTIVE" [ref=e89]:
+              - generic [ref=e90]: ACTIVE
+            - cell "$29.99" [ref=e91]
+            - cell "28,056" [ref=e92]
+            - 'cell "Instagram follow: —" [ref=e93]':
+              - generic [ref=e95]:
+                - generic [ref=e96]: "Instagram follow:"
+                - text: —
+          - 'row "› white rabbit park Instagram Profile Visit ACTIVE $19.97 13,097 Instagram follow: —" [ref=e97] [cursor=pointer]':
+            - cell "›" [ref=e98]:
+              - generic [ref=e99]: ›
+            - cell "white rabbit park Instagram Profile Visit" [ref=e100]
+            - cell "ACTIVE" [ref=e101]:
+              - generic [ref=e102]: ACTIVE
+            - cell "$19.97" [ref=e103]
+            - cell "13,097" [ref=e104]
+            - 'cell "Instagram follow: —" [ref=e105]':
+              - generic [ref=e107]:
+                - generic [ref=e108]: "Instagram follow:"
+                - text: —
+          - 'row "› FB Engagement campaign ACTIVE $17.81 15,216 Instagram follow: —" [ref=e109] [cursor=pointer]':
+            - cell "›" [ref=e110]:
+              - generic [ref=e111]: ›
+            - cell "FB Engagement campaign" [ref=e112]
+            - cell "ACTIVE" [ref=e113]:
+              - generic [ref=e114]: ACTIVE
+            - cell "$17.81" [ref=e115]
+            - cell "15,216" [ref=e116]
+            - 'cell "Instagram follow: —" [ref=e117]':
+              - generic [ref=e119]:
+                - generic [ref=e120]: "Instagram follow:"
+                - text: —
+          - 'row "› instagram profile visit campaign life time PAUSED $14.94 7,855 Instagram follow: —" [ref=e121] [cursor=pointer]':
+            - cell "›" [ref=e122]:
+              - generic [ref=e123]: ›
+            - cell "instagram profile visit campaign life time" [ref=e124]
+            - cell "PAUSED" [ref=e125]:
+              - generic [ref=e126]: PAUSED
+            - cell "$14.94" [ref=e127]
+            - cell "7,855" [ref=e128]
+            - 'cell "Instagram follow: —" [ref=e129]':
+              - generic [ref=e131]:
+                - generic [ref=e132]: "Instagram follow:"
+                - text: —
+          - 'row "› Instagram Profile Visit campaign Events ACTIVE $12.99 13,425 Instagram follow: —" [ref=e133] [cursor=pointer]':
+            - cell "›" [ref=e134]:
+              - generic [ref=e135]: ›
+            - cell "Instagram Profile Visit campaign Events" [ref=e136]
+            - cell "ACTIVE" [ref=e137]:
+              - generic [ref=e138]: ACTIVE
+            - cell "$12.99" [ref=e139]
+            - cell "13,425" [ref=e140]
+            - 'cell "Instagram follow: —" [ref=e141]':
+              - generic [ref=e143]:
+                - generic [ref=e144]: "Instagram follow:"
+                - text: —
+  - button "Open Next.js Dev Tools" [ref=e150] [cursor=pointer]:
+    - img [ref=e151]
+  - alert [ref=e154]

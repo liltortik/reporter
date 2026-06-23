@@ -9,6 +9,7 @@ const TABS = [
   { key: "audiences", label: "Audiences" },
   { key: "creatives", label: "Creatives" },
   { key: "placements", label: "Placements" },
+  { key: "instagram", label: "Instagram" },
 ];
 
 export function TabNav({ projectId }: { projectId: string }) {

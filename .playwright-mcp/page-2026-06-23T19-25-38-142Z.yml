@@ -1,0 +1,112 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e142]:
+    - banner [ref=e143]:
+      - generic [ref=e144]:
+        - button "white Rabbit Bar EDITED ▾" [ref=e146]:
+          - text: white Rabbit Bar EDITED
+          - generic [ref=e148]: ▾
+        - generic [ref=e149]:
+          - button "Sync now" [ref=e150]
+          - generic [ref=e151]: "Last sync: ok (18m ago, manual)"
+        - button "Export PDF" [ref=e152]
+      - combobox [ref=e154]:
+        - option "Today"
+        - option "Yesterday"
+        - option "Last 7 Days"
+        - option "Last 30 Days" [selected]
+        - option "This Month"
+        - option "Last Month"
+        - option "Last 90 Days"
+        - option "Custom range"
+    - generic [ref=e155]:
+      - link "Overview" [ref=e156] [cursor=pointer]:
+        - /url: /p/4921b976-dd34-48f6-b10c-302952527552/overview
+      - link "Campaigns" [ref=e157] [cursor=pointer]:
+        - /url: /p/4921b976-dd34-48f6-b10c-302952527552/campaigns
+      - link "Audiences" [ref=e158] [cursor=pointer]:
+        - /url: /p/4921b976-dd34-48f6-b10c-302952527552/audiences
+      - link "Creatives" [ref=e159] [cursor=pointer]:
+        - /url: /p/4921b976-dd34-48f6-b10c-302952527552/creatives
+      - link "Placements" [ref=e160] [cursor=pointer]:
+        - /url: /p/4921b976-dd34-48f6-b10c-302952527552/placements
+    - generic [ref=e161]:
+      - generic [ref=e162]:
+        - generic [ref=e163]:
+          - generic [ref=e164]: Spend
+          - generic [ref=e166]: $157
+          - generic [ref=e168]: "vs prior: —"
+        - generic [ref=e169]:
+          - generic [ref=e170]: Reach
+          - generic [ref=e172]: 132,378
+          - generic [ref=e174]: "vs prior: —"
+        - generic [ref=e175]:
+          - generic [ref=e176]: Page Engagement
+          - generic [ref=e178]: 4,169
+          - generic [ref=e180]: "vs prior: —"
+        - generic [ref=e181]:
+          - generic [ref=e182]: Instagram follow
+          - generic [ref=e183]: Not available via API
+      - generic [ref=e184]:
+        - generic [ref=e185]:
+          - generic [ref=e186]: Cost / Instagram follow
+          - generic [ref=e187]: Not available via API
+        - generic [ref=e188]:
+          - generic [ref=e189]: Follow Growth
+          - generic [ref=e190]: Not available via API
+        - generic [ref=e191]:
+          - generic [ref=e192]: post Engagement
+          - generic [ref=e193]: Not available via API
+      - generic [ref=e194]:
+        - generic [ref=e195]:
+          - heading "Spend & Results Trend" [level=2] [ref=e197]
+          - application [ref=e200]:
+            - generic [ref=e204]:
+              - generic [ref=e205]:
+                - generic [ref=e207]: 2026-06-17
+                - generic [ref=e209]: 2026-06-18
+                - generic [ref=e211]: 2026-06-19
+                - generic [ref=e213]: 2026-06-20
+                - generic [ref=e215]: 2026-06-21
+                - generic [ref=e217]: 2026-06-22
+                - generic [ref=e219]: 2026-06-23
+              - generic [ref=e220]:
+                - generic [ref=e222]: "0"
+                - generic [ref=e224]: "15"
+                - generic [ref=e226]: "30"
+                - generic [ref=e228]: "45"
+                - generic [ref=e230]: "60"
+              - generic [ref=e231]:
+                - generic [ref=e233]: "0"
+                - generic [ref=e235]: "1"
+                - generic [ref=e237]: "2"
+                - generic [ref=e239]: "3"
+                - generic [ref=e241]: "4"
+        - generic [ref=e242]:
+          - heading "Campaign Breakdown" [level=2] [ref=e244]
+          - generic [ref=e245]:
+            - generic [ref=e246]:
+              - button "Spend" [ref=e247]
+              - button "Reach" [ref=e248]
+              - button "Page Eng." [ref=e249]
+            - application [ref=e252]:
+              - generic [ref=e256]:
+                - generic [ref=e257]:
+                  - generic [ref=e259]: "0"
+                  - generic [ref=e261]: "15"
+                  - generic [ref=e263]: "30"
+                  - generic [ref=e265]: "45"
+                  - generic [ref=e267]: "60"
+                - generic [ref=e268]:
+                  - generic [ref=e270]: IG Engagementcampaign
+                  - generic [ref=e272]: instagram profilevisit campaign daily
+                  - generic [ref=e274]: Traffic campaign
+                  - generic [ref=e276]: Awarenesscampaign
+      - generic [ref=e277]:
+        - generic [ref=e278]: Recommendations
+        - generic [ref=e280]:
+          - generic [ref=e281]: Within expected range
+          - generic [ref=e282]: No threshold breaches detected for this period against your configured benchmarks.
+  - button "Open Next.js Dev Tools" [ref=e75] [cursor=pointer]:
+    - img [ref=e76]
+  - alert [ref=e127]
+  - generic [ref=e283]: IG Engagement campaign

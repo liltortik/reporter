@@ -7,11 +7,13 @@ import {
   campaignDailyMetrics,
   breakdownSnapshots,
   adMetrics,
+  instagramDailyMetrics,
   syncLog,
   type KpiConfig,
 } from "@/server/db/schema";
 import { fetchAccountDaily, fetchCampaignDaily, fetchAdDaily, fetchBreakdown, BREAKDOWN_DIMENSIONS } from "@/server/meta/insights";
 import { fetchCampaignMeta, fetchAdCreativeMeta } from "@/server/meta/metadata";
+import { fetchInstagramAccount, fetchInstagramEngagement } from "@/server/meta/instagram";
 import { parseMetaNumber, extractActionValue, resolveKpiActionValue, KPI_ACTION_CANDIDATES } from "@/server/meta/parse";
 import type { RawInsightRow } from "@/server/meta/insights";
 
@@ -216,51 +218,100 @@ export async function syncProject(projectId: string, opts: { since: string; unti
 
     // Breakdown snapshots (Audiences/Placements tabs) — one dimension per call
     const fetchedAt = new Date();
+    const breakdownWarnings: string[] = [];
     for (const dimension of BREAKDOWN_DIMENSIONS) {
-      const rows = await fetchBreakdown(adAccountId, accessToken, dimension, since, until);
-      for (const row of rows) {
-        const dimensionValue = String(row[dimension] ?? "unknown");
-        const headlineCandidate = resolveKpiActionValue(row.actions, kpiConfig.volumeKpi ?? kpiConfig.primaryKpi);
-        db.insert(breakdownSnapshots)
+      try {
+        const rows = await fetchBreakdown(adAccountId, accessToken, dimension, since, until);
+        for (const row of rows) {
+          const dimensionValue = String(row[dimension] ?? "unknown");
+          const headlineCandidate = resolveKpiActionValue(row.actions, kpiConfig.volumeKpi ?? kpiConfig.primaryKpi);
+          db.insert(breakdownSnapshots)
+            .values({
+              projectId,
+              dimension,
+              dimensionValue,
+              rangeSince: since,
+              rangeUntil: until,
+              spend: parseMetaNumber(row.spend),
+              impressions: parseMetaNumber(row.impressions),
+              reach: parseMetaNumber(row.reach),
+              clicks: parseMetaNumber(row.clicks),
+              resultValue: headlineCandidate?.value ?? null,
+              resultType: headlineCandidate?.type ?? null,
+              fetchedAt,
+            })
+            .onConflictDoUpdate({
+              target: [
+                breakdownSnapshots.projectId,
+                breakdownSnapshots.dimension,
+                breakdownSnapshots.dimensionValue,
+                breakdownSnapshots.rangeSince,
+                breakdownSnapshots.rangeUntil,
+              ],
+              set: {
+                spend: sql`excluded.spend`,
+                impressions: sql`excluded.impressions`,
+                reach: sql`excluded.reach`,
+                clicks: sql`excluded.clicks`,
+                resultValue: sql`excluded.result_value`,
+                resultType: sql`excluded.result_type`,
+                fetchedAt: sql`excluded.fetched_at`,
+              },
+            })
+            .run();
+          rowsWritten++;
+        }
+      } catch (err) {
+        // A single breakdown dimension failing must not abort the whole sync — account,
+        // campaign and ad data plus the other dimensions are already written. Note and move on.
+        breakdownWarnings.push(`${dimension}: ${err instanceof Error ? err.message : String(err)}`);
+      }
+    }
+
+    const igWarnings: string[] = [];
+    if (project.instagramUserId) {
+      try {
+        const snapshot = await fetchInstagramAccount(project.instagramUserId, accessToken);
+        const engagement = await fetchInstagramEngagement(project.instagramUserId, accessToken, since, until);
+        db.insert(instagramDailyMetrics)
           .values({
             projectId,
-            dimension,
-            dimensionValue,
-            rangeSince: since,
-            rangeUntil: until,
-            spend: parseMetaNumber(row.spend),
-            impressions: parseMetaNumber(row.impressions),
-            reach: parseMetaNumber(row.reach),
-            clicks: parseMetaNumber(row.clicks),
-            resultValue: headlineCandidate?.value ?? null,
-            resultType: headlineCandidate?.type ?? null,
-            fetchedAt,
+            date: until,
+            followersCount: snapshot.followersCount,
+            mediaCount: snapshot.mediaCount,
+            reach: engagement.reach,
+            totalInteractions: engagement.totalInteractions,
+            accountsEngaged: engagement.accountsEngaged,
           })
           .onConflictDoUpdate({
-            target: [
-              breakdownSnapshots.projectId,
-              breakdownSnapshots.dimension,
-              breakdownSnapshots.dimensionValue,
-              breakdownSnapshots.rangeSince,
-              breakdownSnapshots.rangeUntil,
-            ],
+            target: [instagramDailyMetrics.projectId, instagramDailyMetrics.date],
             set: {
-              spend: sql`excluded.spend`,
-              impressions: sql`excluded.impressions`,
+              followersCount: sql`excluded.followers_count`,
+              mediaCount: sql`excluded.media_count`,
               reach: sql`excluded.reach`,
-              clicks: sql`excluded.clicks`,
-              resultValue: sql`excluded.result_value`,
-              resultType: sql`excluded.result_type`,
-              fetchedAt: sql`excluded.fetched_at`,
+              totalInteractions: sql`excluded.total_interactions`,
+              accountsEngaged: sql`excluded.accounts_engaged`,
             },
           })
           .run();
         rowsWritten++;
+      } catch (err) {
+        // Isolated like the breakdown loop above: a failed IG fetch (bad id, missing scope,
+        // <100 followers) must not discard the ads data already written this run.
+        igWarnings.push(`instagram: ${err instanceof Error ? err.message : String(err)}`);
       }
     }
 
+    const warnings = [...breakdownWarnings, ...igWarnings];
     db.update(syncLog)
-      .set({ status: "success", finishedAt: new Date(), rowsWritten })
+      .set({
+        status: "success",
+        finishedAt: new Date(),
+        rowsWritten,
+        errorMessage: warnings.length
+          ? `Completed with warnings — ${warnings.join("; ")}`.slice(0, 2000)
+          : null,
+      })
       .where(eq(syncLog.id, logRow.id))
       .run();
     return { ok: true, rowsWritten };

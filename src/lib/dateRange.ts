@@ -1,4 +1,4 @@
-import { format, subDays, startOfMonth, endOfMonth, subMonths, differenceInCalendarDays } from "date-fns";
+import { format, subDays, startOfMonth, endOfMonth, subMonths, subYears, differenceInCalendarDays } from "date-fns";
 
 export type DateRange = { since: string; until: string };
 
@@ -10,6 +10,7 @@ export const PRESETS = [
   "this_month",
   "last_month",
   "last_90d",
+  "last_2y",
 ] as const;
 export type Preset = (typeof PRESETS)[number];
 
@@ -37,13 +38,15 @@ export function resolvePreset(preset: Preset, today: Date = new Date()): DateRan
     }
     case "last_90d":
       return { since: toISODate(subDays(today, 89)), until: toISODate(today) };
+    case "last_2y":
+      return { since: toISODate(subYears(today, 2)), until: toISODate(today) };
   }
 }
 
 export function resolveRangeFromParams(sp: Record<string, string | undefined>): DateRange {
   if (sp.since && sp.until) return { since: sp.since, until: sp.until };
-  const preset = (sp.preset as Preset | undefined) ?? "last_30d";
-  return resolvePreset(PRESETS.includes(preset) ? preset : "last_30d");
+  const preset = (sp.preset as Preset | undefined) ?? "last_2y";
+  return resolvePreset(PRESETS.includes(preset) ? preset : "last_2y");
 }
 
 // Same-length window immediately preceding the given range, for period-over-period deltas.

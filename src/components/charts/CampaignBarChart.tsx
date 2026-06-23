@@ -13,8 +13,10 @@ type MetricKey = (typeof METRICS)[number]["key"];
 
 export function CampaignBarChart({
   data,
+  animated = true,
 }: {
   data: { name: string; spend: number; reach: number; pageEngagement: number }[];
+  animated?: boolean;
 }) {
   const [metric, setMetric] = useState<MetricKey>("spend");
 
@@ -43,7 +45,7 @@ export function CampaignBarChart({
           <XAxis type="number" tick={{ fill: "#9aa0a8", fontSize: 11 }} axisLine={false} tickLine={false} />
           <YAxis type="category" dataKey="name" width={140} tick={{ fill: "#9aa0a8", fontSize: 11 }} axisLine={false} tickLine={false} />
           <Tooltip contentStyle={{ background: "#1a1d23", border: "1px solid #2b3038", borderRadius: 8, fontSize: 12 }} />
-          <Bar dataKey={metric} fill="#7c9cff" radius={[0, 3, 3, 0]} />
+          <Bar dataKey={metric} fill="#7c9cff" radius={[0, 3, 3, 0]} isAnimationActive={animated} />
         </BarChart>
       </ResponsiveContainer>
     </div>

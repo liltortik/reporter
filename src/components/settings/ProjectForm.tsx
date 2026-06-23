@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
+import type { KpiConfig } from "@/server/db/schema";
 
 interface ThresholdRow {
   metricKey: string;
@@ -9,21 +10,56 @@ interface ThresholdRow {
   yellow: string;
 }
 
+export interface EditableProject {
+  id: string;
+  name: string;
+  adAccountId: string;
+  businessGroup: string | null;
+  accessTokenOverride: string | null;
+  instagramUserId: string | null;
+  kpiConfig: KpiConfig;
+}
+
 const inputClass = "w-full bg-panel2 text-text border border-border rounded-lg px-3 py-2 text-[13px]";
 const labelClass = "block text-[11px] uppercase tracking-wide text-muted mb-1.5";
 
-export function ProjectForm() {
+function thresholdsToRows(thresholds: KpiConfig["thresholds"]): ThresholdRow[] {
+  const rows = Object.entries(thresholds).map(([metricKey, { green, yellow }]) => ({
+    metricKey,
+    green: String(green),
+    yellow: String(yellow),
+  }));
+  return rows.length > 0 ? rows : [{ metricKey: "", green: "", yellow: "" }];
+}
+
+export function ProjectForm({
+  project,
+  onSaved,
+  onCancel,
+}: {
+  project?: EditableProject;
+  onSaved?: () => void;
+  onCancel?: () => void;
+}) {
+  const isEditing = project !== undefined;
   const router = useRouter();
-  const [name, setName] = useState("");
-  const [adAccountId, setAdAccountId] = useState("");
-  const [businessGroup, setBusinessGroup] = useState("");
-  const [accessTokenOverride, setAccessTokenOverride] = useState("");
-  const [primaryKpi, setPrimaryKpi] = useState("");
-  const [volumeKpi, setVolumeKpi] = useState("");
-  const [secondaryKpi, setSecondaryKpi] = useState("");
-  const [attributionWindow, setAttributionWindow] = useState("7-day click / 1-day view");
-  const [thresholds, setThresholds] = useState<ThresholdRow[]>([{ metricKey: "", green: "", yellow: "" }]);
-  const [campaignOverridesJson, setCampaignOverridesJson] = useState("{}");
+  const [name, setName] = useState(project?.name ?? "");
+  const [adAccountId, setAdAccountId] = useState(project?.adAccountId ?? "");
+  const [businessGroup, setBusinessGroup] = useState(project?.businessGroup ?? "");
+  const [accessTokenOverride, setAccessTokenOverride] = useState(project?.accessTokenOverride ?? "");
+  const [instagramUserId, setInstagramUserId] = useState(project?.instagramUserId ?? "");
+  const [primaryKpi, setPrimaryKpi] = useState(project?.kpiConfig.primaryKpi ?? "");
+  const [volumeKpi, setVolumeKpi] = useState(project?.kpiConfig.volumeKpi ?? "");
+  const [secondaryKpi, setSecondaryKpi] = useState(project?.kpiConfig.secondaryKpi ?? "");
+  const [attributionWindow, setAttributionWindow] = useState(
+    project?.kpiConfig.attributionWindow ?? "7-day click / 1-day view",
+  );
+  const [thresholds, setThresholds] = useState<ThresholdRow[]>(
+    project ? thresholdsToRows(project.kpiConfig.thresholds) : [{ metricKey: "", green: "", yellow: "" }],
+  );
+  const [campaignOverridesJson, setCampaignOverridesJson] = useState(
+    project ? JSON.stringify(project.kpiConfig.campaignOverrides ?? {}, null, 2) : "{}",
+  );
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -36,6 +72,7 @@ export function ProjectForm() {
     setAdAccountId("");
     setBusinessGroup("");
     setAccessTokenOverride("");
+    setInstagramUserId("");
     setPrimaryKpi("");
     setVolumeKpi("");
     setSecondaryKpi("");
@@ -62,14 +99,15 @@ export function ProjectForm() {
     }
 
     setSubmitting(true);
-    const res = await fetch("/api/projects", {
-      method: "POST",
+    const res = await fetch(isEditing ? `/api/projects/${project.id}` : "/api/projects", {
+      method: isEditing ? "PATCH" : "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         name,
         adAccountId,
         businessGroup: businessGroup || undefined,
         accessTokenOverride: accessTokenOverride || undefined,
+        instagramUserId: instagramUserId || undefined,
         kpiConfig: {
           primaryKpi,
           volumeKpi,
@@ -84,10 +122,14 @@ export function ProjectForm() {
 
     if (!res.ok) {
       const body = await res.json().catch(() => ({}));
-      setError(body.error ?? "Failed to add project");
+      setError(body.error ?? (isEditing ? "Failed to save changes" : "Failed to add project"));
       return;
     }
-    resetForm();
+    if (isEditing) {
+      onSaved?.();
+    } else {
+      resetForm();
+    }
     router.refresh();
   }
 
@@ -131,6 +173,15 @@ export function ProjectForm() {
             value={accessTokenOverride}
             onChange={(e) => setAccessTokenOverride(e.target.value)}
             placeholder="Falls back to META_ACCESS_TOKEN"
+          />
+        </div>
+        <div>
+          <label className={labelClass}>Instagram Account ID (optional)</label>
+          <input
+            className={inputClass}
+            value={instagramUserId}
+            onChange={(e) => setInstagramUserId(e.target.value)}
+            placeholder="17841405822304914 — enables follower & engagement sync"
           />
         </div>
       </div>
@@ -233,13 +284,25 @@ export function ProjectForm() {
 
       {error && <div className="text-red-fg text-[13px]">{error}</div>}
 
-      <button
-        type="submit"
-        disabled={submitting}
-        className="bg-accent text-[#0d0f12] font-semibold rounded-lg px-4 py-2 text-[13px] disabled:opacity-50"
-      >
-        {submitting ? "Adding…" : "Add project"}
-      </button>
+      <div className="flex items-center gap-2">
+        <button
+          type="submit"
+          disabled={submitting}
+          className="bg-accent text-[#0d0f12] font-semibold rounded-lg px-4 py-2 text-[13px] disabled:opacity-50"
+        >
+          {isEditing ? (submitting ? "Saving…" : "Save changes") : submitting ? "Adding…" : "Add project"}
+        </button>
+        {isEditing && (
+          <button
+            type="button"
+            onClick={() => onCancel?.()}
+            disabled={submitting}
+            className="border border-border text-muted hover:text-text rounded-lg px-4 py-2 text-[13px] disabled:opacity-50"
+          >
+            Cancel
+          </button>
+        )}
+      </div>
     </form>
   );
 }

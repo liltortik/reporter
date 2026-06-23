@@ -17,7 +17,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "Invalid request body" }, { status: 400 });
   }
 
-  const defaultRange = resolvePreset("last_7d");
+  const defaultRange = resolvePreset("last_2y");
   const since = parsed.since ?? defaultRange.since;
   const until = parsed.until ?? defaultRange.until;
 

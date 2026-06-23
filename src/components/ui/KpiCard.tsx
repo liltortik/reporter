@@ -1,4 +1,5 @@
 import { Badge, type BadgeTone } from "./Badge";
+import { InfoButton } from "./InfoButton";
 import { Sparkline } from "./Sparkline";
 
 export interface KpiCardProps {
@@ -8,12 +9,16 @@ export interface KpiCardProps {
   tone?: BadgeTone;
   sparklineData?: number[];
   unavailableNote?: string;
+  info?: string;
 }
 
-export function KpiCard({ label, value, deltaLabel, tone = "muted", sparklineData, unavailableNote }: KpiCardProps) {
+export function KpiCard({ label, value, deltaLabel, tone = "muted", sparklineData, unavailableNote, info }: KpiCardProps) {
   return (
     <div className={`bg-panel border border-border rounded-xl p-[18px] ${value === null ? "opacity-45" : ""}`}>
-      <div className="text-[12px] text-muted uppercase tracking-wide mb-2">{label}</div>
+      <div className="flex items-start justify-between gap-2 mb-2">
+        <div className="text-[12px] text-muted uppercase tracking-wide">{label}</div>
+        {info && <InfoButton info={info} />}
+      </div>
       {value === null ? (
         <div className="text-[13px] text-muted">{unavailableNote ?? "Not available via API"}</div>
       ) : (

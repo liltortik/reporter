@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1782237921582,
+      "tag": "0000_strong_praxagora",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1782242866999,
+      "tag": "0001_abnormal_imperial_guard",
+      "breakpoints": true
+    }
+  ]
+}

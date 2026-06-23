@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { ExpandableTableRow } from "./ExpandableTableRow";
 
 export interface DataTableColumn<T> {
   key: string;
@@ -16,11 +17,11 @@ export interface DataTableProps<T> {
   searchParams: Record<string, string | undefined>;
   sortKey?: string;
   sortDir?: "asc" | "desc";
-  page?: number;
+  pageParam?: string;
   pageSize?: number;
-  totalRows?: number;
   rowKey: (row: T) => string;
   emptyMessage?: string;
+  renderExpanded?: (row: T) => ReactNode;
 }
 
 function hrefWith(
@@ -43,14 +44,19 @@ export function DataTable<T>({
   searchParams,
   sortKey,
   sortDir = "desc",
-  page = 1,
+  pageParam = "page",
   pageSize = 25,
-  totalRows,
   rowKey,
   emptyMessage = "No data for this range yet.",
+  renderExpanded,
 }: DataTableProps<T>) {
-  const total = totalRows ?? rows.length;
+  const total = rows.length;
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  const requestedPage = Number.parseInt(searchParams[pageParam] ?? "", 10);
+  const page = Math.min(Math.max(Number.isFinite(requestedPage) ? requestedPage : 1, 1), totalPages);
+  const pageRows = rows.slice((page - 1) * pageSize, page * pageSize);
+  const expandable = typeof renderExpanded === "function";
+  const totalCols = columns.length + (expandable ? 1 : 0);
 
   return (
     <div>
@@ -58,6 +64,7 @@ export function DataTable<T>({
         <table className="w-full min-w-[640px] border-collapse text-[12.5px]">
           <thead>
             <tr>
+              {expandable && <th className="w-5 border-b border-border" aria-hidden />}
               {columns.map((col) => {
                 const isSorted = sortKey === col.key;
                 const nextDir = isSorted && sortDir === "desc" ? "asc" : "desc";
@@ -74,7 +81,7 @@ export function DataTable<T>({
                   <th key={col.key} className={thClasses}>
                     {col.sortable ? (
                       <Link
-                        href={hrefWith(baseHref, searchParams, { sort: col.key, dir: nextDir, page: undefined })}
+                        href={hrefWith(baseHref, searchParams, { sort: col.key, dir: nextDir, [pageParam]: undefined })}
                         scroll={false}
                         className="hover:text-text"
                       >
@@ -91,23 +98,36 @@ export function DataTable<T>({
           <tbody>
             {rows.length === 0 ? (
               <tr>
-                <td colSpan={columns.length} className="text-center text-muted py-8">
+                <td colSpan={totalCols} className="text-center text-muted py-8">
                   {emptyMessage}
                 </td>
               </tr>
             ) : (
-              rows.map((row) => (
-                <tr key={rowKey(row)} className="hover:bg-white/[0.02]">
-                  {columns.map((col) => (
-                    <td
-                      key={col.key}
-                      className={`py-2.5 px-2.5 border-b border-border align-middle ${col.align === "right" ? "text-right" : ""}`}
-                    >
-                      {col.render(row)}
-                    </td>
-                  ))}
-                </tr>
-              ))
+              pageRows.map((row) => {
+                const cells = columns.map((col) => (
+                  <td
+                    key={col.key}
+                    className={`py-2.5 px-2.5 border-b border-border align-middle ${col.align === "right" ? "text-right" : ""}`}
+                  >
+                    {col.render(row)}
+                  </td>
+                ));
+                if (expandable) {
+                  return (
+                    <ExpandableTableRow
+                      key={rowKey(row)}
+                      colSpan={totalCols}
+                      cells={cells}
+                      expandedContent={renderExpanded!(row)}
+                    />
+                  );
+                }
+                return (
+                  <tr key={rowKey(row)} className="hover:bg-white/[0.02]">
+                    {cells}
+                  </tr>
+                );
+              })
             )}
           </tbody>
         </table>
@@ -118,13 +138,13 @@ export function DataTable<T>({
             Page {page} of {totalPages}
           </span>
           <Link
-            href={hrefWith(baseHref, searchParams, { page: page > 1 ? page - 1 : 1 })}
+            href={hrefWith(baseHref, searchParams, { [pageParam]: page > 1 ? page - 1 : 1 })}
             className={`bg-panel2 border border-border rounded-md px-2.5 py-1 ${page <= 1 ? "opacity-40 pointer-events-none" : "hover:text-text"}`}
           >
             Prev
           </Link>
           <Link
-            href={hrefWith(baseHref, searchParams, { page: page < totalPages ? page + 1 : totalPages })}
+            href={hrefWith(baseHref, searchParams, { [pageParam]: page < totalPages ? page + 1 : totalPages })}
             className={`bg-panel2 border border-border rounded-md px-2.5 py-1 ${page >= totalPages ? "opacity-40 pointer-events-none" : "hover:text-text"}`}
           >
             Next

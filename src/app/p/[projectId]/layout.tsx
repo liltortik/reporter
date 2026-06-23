@@ -5,7 +5,14 @@ import { PageLoading } from "@/components/ui/PageLoading";
 import { getProject, getSwitcherProjects } from "@/server/queries/overview";
 import { getLastSyncLog } from "@/server/queries/syncStatus";
 
-async function ProjectShell({ projectId, children }: { projectId: string; children: React.ReactNode }) {
+async function ProjectShell({
+  params,
+  children,
+}: {
+  params: Promise<{ projectId: string }>;
+  children: React.ReactNode;
+}) {
+  const { projectId } = await params;
   const project = getProject(projectId);
   if (!project) notFound();
   const switcherProjects = getSwitcherProjects();
@@ -18,18 +25,16 @@ async function ProjectShell({ projectId, children }: { projectId: string; childr
   );
 }
 
-export default async function ProjectLayout({
+export default function ProjectLayout({
   children,
   params,
 }: {
   children: React.ReactNode;
   params: Promise<{ projectId: string }>;
 }) {
-  const { projectId } = await params;
-
   return (
     <Suspense fallback={<PageLoading />}>
-      <ProjectShell projectId={projectId}>{children}</ProjectShell>
+      <ProjectShell params={params}>{children}</ProjectShell>
     </Suspense>
   );
 }

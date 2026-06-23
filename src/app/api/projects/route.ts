@@ -27,6 +27,7 @@ export async function POST(request: Request) {
       adAccountId: normalizeAccountId(body.adAccountId),
       businessGroup: body.businessGroup || null,
       accessTokenOverride: body.accessTokenOverride || null,
+      instagramUserId: body.instagramUserId || null,
       kpiConfig: body.kpiConfig,
       createdAt: now,
       updatedAt: now,

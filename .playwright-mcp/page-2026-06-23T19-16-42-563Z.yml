@@ -1,0 +1,254 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - banner [ref=e3]:
+      - generic [ref=e4]:
+        - button "white Rabbit Bar ▾" [ref=e6]:
+          - text: white Rabbit Bar
+          - generic [ref=e8]: ▾
+        - generic [ref=e9]:
+          - button "Sync now" [ref=e10]
+          - generic [ref=e11]: "Last sync: ok (9m ago, manual)"
+      - combobox [ref=e13]:
+        - option "Today"
+        - option "Yesterday"
+        - option "Last 7 Days"
+        - option "Last 30 Days" [selected]
+        - option "This Month"
+        - option "Last Month"
+        - option "Last 90 Days"
+        - option "Custom range"
+    - generic [ref=e14]:
+      - link "Overview" [ref=e15] [cursor=pointer]:
+        - /url: /p/4921b976-dd34-48f6-b10c-302952527552/overview
+      - link "Campaigns" [ref=e16] [cursor=pointer]:
+        - /url: /p/4921b976-dd34-48f6-b10c-302952527552/campaigns
+      - link "Audiences" [ref=e17] [cursor=pointer]:
+        - /url: /p/4921b976-dd34-48f6-b10c-302952527552/audiences
+      - link "Creatives" [ref=e18] [cursor=pointer]:
+        - /url: /p/4921b976-dd34-48f6-b10c-302952527552/creatives
+      - link "Placements" [ref=e19] [cursor=pointer]:
+        - /url: /p/4921b976-dd34-48f6-b10c-302952527552/placements
+    - generic [ref=e20]:
+      - table [ref=e22]:
+        - rowgroup [ref=e23]:
+          - row "Ad Spend ▾ Impressions CTR Results Cost/Result" [ref=e24]:
+            - columnheader "Ad" [ref=e25]
+            - columnheader "Spend ▾" [ref=e26]:
+              - link "Spend ▾" [ref=e27] [cursor=pointer]:
+                - /url: /p/4921b976-dd34-48f6-b10c-302952527552/creatives?sort=spend&dir=asc
+            - columnheader "Impressions" [ref=e28]:
+              - link "Impressions" [ref=e29] [cursor=pointer]:
+                - /url: /p/4921b976-dd34-48f6-b10c-302952527552/creatives?sort=impressions&dir=desc
+            - columnheader "CTR" [ref=e30]
+            - columnheader "Results" [ref=e31]
+            - columnheader "Cost/Result" [ref=e32]
+        - rowgroup [ref=e33]:
+          - row "@nikozzol & @kankava_ $30.82 32,204 0.2% — —" [ref=e34]:
+            - cell "@nikozzol & @kankava_" [ref=e35]:
+              - generic [ref=e37]: "@nikozzol & @kankava_"
+            - cell "$30.82" [ref=e38]
+            - cell "32,204" [ref=e39]
+            - cell "0.2%" [ref=e40]
+            - cell "—" [ref=e41]
+            - cell "—" [ref=e42]
+          - row "beer registration $21.05 29,545 1.2% — —" [ref=e43]:
+            - cell "beer registration" [ref=e44]:
+              - generic [ref=e46]: beer registration
+            - cell "$21.05" [ref=e47]
+            - cell "29,545" [ref=e48]
+            - cell "1.2%" [ref=e49]
+            - cell "—" [ref=e50]
+            - cell "—" [ref=e51]
+          - row "beer registration – Copy $19.15 29,291 1.3% — —" [ref=e52]:
+            - cell "beer registration – Copy" [ref=e53]:
+              - generic [ref=e55]: beer registration – Copy
+            - cell "$19.15" [ref=e56]
+            - cell "29,291" [ref=e57]
+            - cell "1.3%" [ref=e58]
+            - cell "—" [ref=e59]
+            - cell "—" [ref=e60]
+          - row "First Extreme Sports – Copy $16.07 14,226 1.7% — —" [ref=e61]:
+            - cell "First Extreme Sports – Copy" [ref=e62]:
+              - generic [ref=e64]: First Extreme Sports – Copy
+            - cell "$16.07" [ref=e65]
+            - cell "14,226" [ref=e66]
+            - cell "1.7%" [ref=e67]
+            - cell "—" [ref=e68]
+            - cell "—" [ref=e69]
+          - row "beer $14.71 11,053 0.2% — —" [ref=e70]:
+            - cell "beer" [ref=e71]:
+              - generic [ref=e73]: beer
+            - cell "$14.71" [ref=e74]
+            - cell "11,053" [ref=e75]
+            - cell "0.2%" [ref=e76]
+            - cell "—" [ref=e77]
+            - cell "—" [ref=e78]
+          - row "ganjeline $9.94 14,554 0.2% — —" [ref=e79]:
+            - cell "ganjeline" [ref=e80]:
+              - generic [ref=e82]: ganjeline
+            - cell "$9.94" [ref=e83]
+            - cell "14,554" [ref=e84]
+            - cell "0.2%" [ref=e85]
+            - cell "—" [ref=e86]
+            - cell "—" [ref=e87]
+          - row "Spring Drinking – Copy $8.81 9,918 1.8% — —" [ref=e88]:
+            - cell "Spring Drinking – Copy" [ref=e89]:
+              - generic [ref=e91]: Spring Drinking – Copy
+            - cell "$8.81" [ref=e92]
+            - cell "9,918" [ref=e93]
+            - cell "1.8%" [ref=e94]
+            - cell "—" [ref=e95]
+            - cell "—" [ref=e96]
+          - row "world cup $6.21 7,195 0.2% — —" [ref=e97]:
+            - cell "world cup" [ref=e98]:
+              - generic [ref=e100]: world cup
+            - cell "$6.21" [ref=e101]
+            - cell "7,195" [ref=e102]
+            - cell "0.2%" [ref=e103]
+            - cell "—" [ref=e104]
+            - cell "—" [ref=e105]
+          - row "excerpt from a day – Copy 2 $3.36 2,718 1.9% — —" [ref=e106]:
+            - cell "excerpt from a day – Copy 2" [ref=e107]:
+              - generic [ref=e109]: excerpt from a day – Copy 2
+            - cell "$3.36" [ref=e110]
+            - cell "2,718" [ref=e111]
+            - cell "1.9%" [ref=e112]
+            - cell "—" [ref=e113]
+            - cell "—" [ref=e114]
+          - row "Weekly Special – Copy $2.69 2,839 2.0% — —" [ref=e115]:
+            - cell "Weekly Special – Copy" [ref=e116]:
+              - generic [ref=e118]: Weekly Special – Copy
+            - cell "$2.69" [ref=e119]
+            - cell "2,839" [ref=e120]
+            - cell "2.0%" [ref=e121]
+            - cell "—" [ref=e122]
+            - cell "—" [ref=e123]
+          - row "@vakho_lominadze $2.57 2,184 0.3% — —" [ref=e124]:
+            - cell "@vakho_lominadze" [ref=e125]:
+              - generic [ref=e127]: "@vakho_lominadze"
+            - cell "$2.57" [ref=e128]
+            - cell "2,184" [ref=e129]
+            - cell "0.3%" [ref=e130]
+            - cell "—" [ref=e131]
+            - cell "—" [ref=e132]
+          - row "Come early stay late $2.27 2,240 1.7% — —" [ref=e133]:
+            - cell "Come early stay late" [ref=e134]:
+              - generic [ref=e136]: Come early stay late
+            - cell "$2.27" [ref=e137]
+            - cell "2,240" [ref=e138]
+            - cell "1.7%" [ref=e139]
+            - cell "—" [ref=e140]
+            - cell "—" [ref=e141]
+          - row "beer registration – Copy $2.21 2,888 2.8% — —" [ref=e142]:
+            - cell "beer registration – Copy" [ref=e143]:
+              - generic [ref=e145]: beer registration – Copy
+            - cell "$2.21" [ref=e146]
+            - cell "2,888" [ref=e147]
+            - cell "2.8%" [ref=e148]
+            - cell "—" [ref=e149]
+            - cell "—" [ref=e150]
+          - row "Weekly Special – Copy $1.92 2,344 1.3% — —" [ref=e151]:
+            - cell "Weekly Special – Copy" [ref=e152]:
+              - generic [ref=e154]: Weekly Special – Copy
+            - cell "$1.92" [ref=e155]
+            - cell "2,344" [ref=e156]
+            - cell "1.3%" [ref=e157]
+            - cell "—" [ref=e158]
+            - cell "—" [ref=e159]
+          - row "Alco Test $1.82 1,940 1.4% — —" [ref=e160]:
+            - cell "Alco Test" [ref=e161]:
+              - generic [ref=e163]: Alco Test
+            - cell "$1.82" [ref=e164]
+            - cell "1,940" [ref=e165]
+            - cell "1.4%" [ref=e166]
+            - cell "—" [ref=e167]
+            - cell "—" [ref=e168]
+          - row "No copy – Copy $1.63 1,595 2.3% — —" [ref=e169]:
+            - cell "No copy – Copy" [ref=e170]:
+              - generic [ref=e172]: No copy – Copy
+            - cell "$1.63" [ref=e173]
+            - cell "1,595" [ref=e174]
+            - cell "2.3%" [ref=e175]
+            - cell "—" [ref=e176]
+            - cell "—" [ref=e177]
+          - row "beer registration $1.31 1,615 1.4% — —" [ref=e178]:
+            - cell "beer registration" [ref=e179]:
+              - generic [ref=e181]: beer registration
+            - cell "$1.31" [ref=e182]
+            - cell "1,615" [ref=e183]
+            - cell "1.4%" [ref=e184]
+            - cell "—" [ref=e185]
+            - cell "—" [ref=e186]
+          - row "Things to do in White Rabbit Zeche – Copy $1.06 1,157 0.8% — —" [ref=e187]:
+            - cell "Things to do in White Rabbit Zeche – Copy" [ref=e188]:
+              - generic [ref=e190]: Things to do in White Rabbit Zeche – Copy
+            - cell "$1.06" [ref=e191]
+            - cell "1,157" [ref=e192]
+            - cell "0.8%" [ref=e193]
+            - cell "—" [ref=e194]
+            - cell "—" [ref=e195]
+          - row "The only 2 wheel friendly bar in town $1.05 1,052 2.2% — —" [ref=e196]:
+            - cell "The only 2 wheel friendly bar in town" [ref=e197]:
+              - generic [ref=e199]: The only 2 wheel friendly bar in town
+            - cell "$1.05" [ref=e200]
+            - cell "1,052" [ref=e201]
+            - cell "2.2%" [ref=e202]
+            - cell "—" [ref=e203]
+            - cell "—" [ref=e204]
+          - row "beer registration $0.97 1,234 1.2% — —" [ref=e205]:
+            - cell "beer registration" [ref=e206]:
+              - generic [ref=e208]: beer registration
+            - cell "$0.97" [ref=e209]
+            - cell "1,234" [ref=e210]
+            - cell "1.2%" [ref=e211]
+            - cell "—" [ref=e212]
+            - cell "—" [ref=e213]
+          - row "Things to do in White Rabbit Zeche – Copy $0.77 888 1.7% — —" [ref=e214]:
+            - cell "Things to do in White Rabbit Zeche – Copy" [ref=e215]:
+              - generic [ref=e217]: Things to do in White Rabbit Zeche – Copy
+            - cell "$0.77" [ref=e218]
+            - cell "888" [ref=e219]
+            - cell "1.7%" [ref=e220]
+            - cell "—" [ref=e221]
+            - cell "—" [ref=e222]
+          - row "No copy $0.71 840 2.9% — —" [ref=e223]:
+            - cell "No copy" [ref=e224]:
+              - generic [ref=e226]: No copy
+            - cell "$0.71" [ref=e227]
+            - cell "840" [ref=e228]
+            - cell "2.9%" [ref=e229]
+            - cell "—" [ref=e230]
+            - cell "—" [ref=e231]
+          - row "გასინჯე გრილი $0.70 502 2.0% — —" [ref=e232]:
+            - cell "გასინჯე გრილი" [ref=e233]:
+              - generic [ref=e235]: გასინჯე გრილი
+            - cell "$0.70" [ref=e236]
+            - cell "502" [ref=e237]
+            - cell "2.0%" [ref=e238]
+            - cell "—" [ref=e239]
+            - cell "—" [ref=e240]
+          - row "beer registration $0.68 683 1.2% — —" [ref=e241]:
+            - cell "beer registration" [ref=e242]:
+              - generic [ref=e244]: beer registration
+            - cell "$0.68" [ref=e245]
+            - cell "683" [ref=e246]
+            - cell "1.2%" [ref=e247]
+            - cell "—" [ref=e248]
+            - cell "—" [ref=e249]
+          - row "First Extreme Sports $0.55 432 2.8% — —" [ref=e250]:
+            - cell "First Extreme Sports" [ref=e251]:
+              - generic [ref=e253]: First Extreme Sports
+            - cell "$0.55" [ref=e254]
+            - cell "432" [ref=e255]
+            - cell "2.8%" [ref=e256]
+            - cell "—" [ref=e257]
+            - cell "—" [ref=e258]
+      - generic [ref=e259]:
+        - generic [ref=e260]: Page 1 of 2
+        - link "Prev":
+          - /url: /p/4921b976-dd34-48f6-b10c-302952527552/creatives?page=1
+        - link "Next" [ref=e261] [cursor=pointer]:
+          - /url: /p/4921b976-dd34-48f6-b10c-302952527552/creatives?page=2
+  - button "Open Next.js Dev Tools" [ref=e267] [cursor=pointer]:
+    - img [ref=e268]
+  - alert [ref=e271]

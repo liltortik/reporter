@@ -19,6 +19,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
   if (body.adAccountId !== undefined) updates.adAccountId = normalizeAccountId(body.adAccountId);
   if (body.businessGroup !== undefined) updates.businessGroup = body.businessGroup || null;
   if (body.accessTokenOverride !== undefined) updates.accessTokenOverride = body.accessTokenOverride || null;
+  if (body.instagramUserId !== undefined) updates.instagramUserId = body.instagramUserId || null;
   if (body.kpiConfig !== undefined) updates.kpiConfig = body.kpiConfig;
 
   const row = db.update(projects).set(updates).where(eq(projects.id, id)).returning().get();

@@ -1,0 +1,5 @@
+[     205ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://192.168.100.4:3000/settings:0
+[     261ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://192.168.100.4:3000/_next/static/chunks/0k5d_next_dist_1o31fwe._.js:2971
+[     282ms] [LOG] [HMR] connected @ http://192.168.100.4:3000/_next/static/chunks/0k5d_next_dist_1o31fwe._.js:2971
+[   50954ms] [LOG] [Fast Refresh] rebuilding @ http://192.168.100.4:3000/_next/static/chunks/0k5d_next_dist_1o31fwe._.js:2971
+[   51010ms] [LOG] [Fast Refresh] done in 156ms @ http://192.168.100.4:3000/_next/static/chunks/0k5d_next_dist_1o31fwe._.js:2971

@@ -11,13 +11,14 @@ const PRESET_LABELS: Record<Preset, string> = {
   this_month: "This Month",
   last_month: "Last Month",
   last_90d: "Last 90 Days",
+  last_2y: "Last 2 Years",
 };
 
 export function DateRangePicker() {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const preset = (searchParams.get("preset") as Preset | "custom") || "last_30d";
+  const preset = (searchParams.get("preset") as Preset | "custom") || "last_2y";
   const since = searchParams.get("since") ?? "";
   const until = searchParams.get("until") ?? "";
 

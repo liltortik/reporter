@@ -3,6 +3,7 @@ import { ProjectSwitcher, type SwitcherProject } from "./ProjectSwitcher";
 import { DateRangePicker } from "./DateRangePicker";
 import { TabNav } from "./TabNav";
 import { SyncButton, type LastSyncInfo } from "./SyncButton";
+import { ExportButton } from "./ExportButton";
 
 export function AppShell({
   projects,
@@ -21,6 +22,7 @@ export function AppShell({
         <div className="flex items-center gap-3 flex-wrap">
           <ProjectSwitcher projects={projects} currentProjectId={currentProjectId} />
           <SyncButton projectId={currentProjectId} lastSync={lastSync} />
+          <ExportButton projectId={currentProjectId} />
         </div>
         <Suspense fallback={<div className="h-[38px]" />}>
           <DateRangePicker />
